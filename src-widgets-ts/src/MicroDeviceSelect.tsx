@@ -111,10 +111,12 @@ function MicroDeviceSelect(props: {
                 value={value}
                 displayEmpty
                 onChange={e => {
-                    const nd: WidgetData = { ...data, [props.fieldName]: e.target.value };
-                    // the device replaces a legacy anchor state
-                    delete nd[`oid_micro${index}`];
-                    onDataChange(nd);
+                    // Only the changed attributes: vis-2 merges them into every selected widget. The device
+                    // replaces a legacy anchor state; vis-2 removes an attribute only when it is null.
+                    onDataChange({
+                        [props.fieldName]: e.target.value,
+                        [`oid_micro${index}`]: null,
+                    });
                 }}
             >
                 <MenuItem value="">
@@ -166,14 +168,41 @@ export function microDeviceField(t: Translate): RxWidgetInfoAttributesField {
     };
 }
 
+const MICRO_MAX = 20;
+
+/** Legacy anchor states (oid_micro<N>) whose slot already has a device: without function, only left over. */
+function staleAnchors(data: WidgetData): string[] {
+    const stale: string[] = [];
+    for (let i = 1; i <= MICRO_MAX; i++) {
+        if (data[`micro_device${i}`] && data[`oid_micro${i}`]) {
+            stale.push(`oid_micro${i}`);
+        }
+    }
+    return stale;
+}
+
 function TakeAllButton(props: {
     socket: SocketLike;
     data: WidgetData;
     onDataChange: (newData: WidgetData) => void;
+    /** exactly one widget is selected: changes of the data concern only this one */
+    single: boolean;
     t: Translate;
 }): React.JSX.Element {
+    const { data, onDataChange, single } = props;
     const devices = useMicroDevices(props.socket);
-    const list = (devices || []).slice(0, 20);
+    const list = (devices || []).slice(0, MICRO_MAX);
+    const stale = single ? staleAnchors(data).join(',') : '';
+
+    // 2.0.0 – 2.2.0 did not remove the anchor states when a device was chosen; clean them up when the
+    // widget is opened in the editor, so that no view refers to states that no longer exist
+    useEffect(() => {
+        if (stale) {
+            onDataChange(Object.fromEntries(stale.split(',').map(attr => [attr, null])));
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [stale]);
+
     return (
         <Button
             variant="outlined"
@@ -181,12 +210,13 @@ function TakeAllButton(props: {
             fullWidth
             disabled={!list.length}
             onClick={() => {
-                const nd: WidgetData = { ...props.data, micro_count: list.length };
-                list.forEach((d, i) => {
-                    nd[`micro_device${i + 1}`] = d.id;
-                    delete nd[`oid_micro${i + 1}`];
-                });
-                props.onDataChange(nd);
+                // null removes an attribute: also the slots above the number of devices are cleared
+                const nd: Record<string, unknown> = { micro_count: list.length };
+                for (let i = 1; i <= MICRO_MAX; i++) {
+                    nd[`micro_device${i}`] = list[i - 1]?.id ?? null;
+                    nd[`oid_micro${i}`] = null;
+                }
+                onDataChange(nd);
             }}
         >
             {devices && !devices.length
@@ -213,6 +243,7 @@ export function takeAllField(t: Translate): RxWidgetInfoAttributesField {
                 socket={compProps.context.socket}
                 data={data}
                 onDataChange={onDataChange}
+                single={compProps.selectedWidgets?.length === 1}
                 t={t}
             />
         ),

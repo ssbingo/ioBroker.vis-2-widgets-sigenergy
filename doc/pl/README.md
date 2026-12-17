@@ -124,7 +124,7 @@ Kompleksowe monitorowanie i sterowanie falownikiem z nawigacją zakładkową. Wy
 
 ![Falownik](../../img/widget-inverter.png)
 
-**OID:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OID:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 Wyświetlanie do 3 ciągów PV z wartościami mocy na żywo oraz animowanymi strzałkami przepływu do inwertera hybrydowego. Kolory strzałek zmieniają się dynamicznie w zależności od mocy (pomarańczowy <1 kW, żółty <2 kW, zielony >2 kW).
@@ -208,6 +208,12 @@ Wyświetla konfigurowalne zdjęcie pojazdu (np. Fiat 500e) jako centralny elemen
 Wszystkie widżety obsługują **tryb jasny i ciemny**, przełączany przez ustawienie widżetu `Tryb ciemny`. Widżety skalują się wraz ze swoim rozmiarem: szerokość i wysokość dopasowują się do widżetu niezależnie od siebie, a tekst zachowuje swoje proporcje.
 
 ## Changelog
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Falownik: Remote EMS używa istniejącego punktu danych.** `inverter.control.remoteEmsDispatchEnable` usunięto z protokołu Modbus (V2.8) i z adaptera; domyślnie jest teraz `plant.control.remoteEmsEnable`, który przełącza tryb pracy całej instalacji. W istniejących widżetach przełącznik jest ukryty, dopóki ten punkt danych nie zostanie wybrany w ustawieniach widżetu
+* (ssbingo) Przegląd SigenMicro: wybór urządzenia teraz naprawdę usuwa stary punkt danych (np. `sigenmicro.11.outputPower`) z widżetu. Pozostałości po wcześniejszych wersjach są usuwane po zaznaczeniu widżetu w edytorze i otwarciu grupy ustawień
+* (ssbingo) Falownik: przycisk Stop pracującego falownika zawsze wysyła zatrzymanie; wcześniej mógł wysłać uruchomienie
+* (ssbingo) Zaktualizowano zależności
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **Dom energii pokazuje prawdziwą pogodę:** z punktem danych pogody (kod WMO z open-meteo-weather, ikona lub id OpenWeatherMap, symbol DasWetter, ikona AccuWeather lub tekst angielski), opcjonalnie zachmurzenie i opady, niebo pokazuje słońce, chmury, deszcz, śnieg, mgłę lub burzę zamiast zawsze słońca; symbol obok temperatury odpowiada pogodzie
 

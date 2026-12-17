@@ -124,7 +124,7 @@ Comprehensive monitoring and control of the inverter with tab navigation. Displa
 
 ![Inverter](../../img/widget-inverter.png)
 
-**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 Display of up to 3 PV strings with live power values and animated flow arrows leading to the hybrid inverter. Arrow colours change dynamically based on power level (orange <1 kW, yellow <2 kW, green >2 kW).
@@ -217,6 +217,12 @@ online, activePower, reactivePower, pvPower, pv1…pv4.voltage / current / power
 所有小部件均支持**浅色和深色模式**,可通过小部件设置 `Dark mode` 切换。小部件会随其尺寸缩放:宽度和高度分别独立跟随小部件,而文字保持其比例。
 
 ## 更新日志
+### 2.2.1 (2026-12-17)
+* (ssbingo) **逆变器：Remote EMS 使用现有的数据点。** `inverter.control.remoteEmsDispatchEnable` 已从 Modbus 协议（V2.8）和适配器中移除；默认值现为 `plant.control.remoteEmsEnable`，它会切换整个电站的工作模式。在现有小部件中，该开关会隐藏，直到在小部件设置中选择此数据点
+* (ssbingo) SigenMicro 概览：选择设备后，旧数据点（例如 `sigenmicro.11.outputPower`）现在会真正从小部件中移除。在编辑器中选中小部件并打开设置组时，会清除早期版本的残留
+* (ssbingo) 逆变器：运行中逆变器的停止按钮始终发送停止；之前可能会发送启动
+* (ssbingo) 依赖项已更新
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **能源之家显示真实天气：** 关联天气数据点（open-meteo-weather 的 WMO 代码、OpenWeatherMap 图标或 ID、DasWetter 符号、AccuWeather 图标或英文文本），可选云量和降水量后，天空显示太阳、云、雨、雪、雾或雷暴，而不再总是太阳；温度旁的符号随天气变化
 

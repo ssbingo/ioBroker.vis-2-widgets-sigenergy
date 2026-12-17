@@ -123,7 +123,7 @@ Surveillance et contrôle complets de l'onduleur avec navigation par onglets. Af
 
 ![Onduleur](../../img/widget-inverter.png)
 
-**OID :** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OID :** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 Affichage jusqu'à 3 chaînes PV avec valeurs de puissance en direct et flèches de flux animées vers l'onduleur hybride. Les couleurs des flèches changent dynamiquement selon la puissance (orange <1 kW, jaune <2 kW, vert >2 kW).
@@ -207,6 +207,12 @@ Affiche une image de véhicule configurable (p. ex. Fiat 500e) comme élément v
 Tous les widgets prennent en charge un **mode clair et sombre**, commutable via le paramètre de widget `Mode sombre`. Les widgets s'adaptent à leur taille : la largeur et la hauteur suivent le widget indépendamment l'une de l'autre, tandis que le texte conserve ses proportions.
 
 ## Changelog
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Onduleur : Remote EMS utilise un état existant.** `inverter.control.remoteEmsDispatchEnable` a été supprimé du protocole Modbus (V2.8) et de l'adaptateur ; la valeur par défaut est désormais `plant.control.remoteEmsEnable`, qui change le mode de fonctionnement de toute l'installation. Dans les widgets existants, l'interrupteur est masqué jusqu'à ce que cet état soit choisi dans les réglages du widget
+* (ssbingo) Vue d'ensemble SigenMicro : le choix d'un appareil supprime désormais réellement l'ancien état (p. ex. `sigenmicro.11.outputPower`) du widget. Les restes des versions précédentes sont supprimés lorsque le widget est sélectionné dans l'éditeur et que le groupe de réglages est ouvert
+* (ssbingo) Onduleur : le bouton Arrêt d'un onduleur en marche envoie toujours Arrêt ; auparavant il pouvait envoyer Démarrage
+* (ssbingo) Dépendances mises à jour
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **La maison énergie affiche la météo réelle :** avec un état météo (code WMO d'open-meteo-weather, icône ou id OpenWeatherMap, symbole DasWetter, icône AccuWeather ou un texte en anglais), en option couverture nuageuse et précipitations, le ciel affiche soleil, nuages, pluie, neige, brouillard ou orage au lieu de toujours le soleil ; le symbole à côté de la température suit la météo
 

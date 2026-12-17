@@ -124,7 +124,7 @@ Umfassende Überwachung und Steuerung des Wechselrichters mit Tab-Navigation. Ze
 
 ![Inverter](../../img/widget-inverter.png)
 
-**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 Darstellung von bis zu 3 PV-Strings mit Live-Leistungswerten und animierten Fluss-Pfeilen zum Hybrid-Wechselrichter. Pfeilfarben ändern sich dynamisch je nach Leistung (orange <1 kW, gelb <2 kW, grün >2 kW).
@@ -217,6 +217,12 @@ Zeigt ein konfigurierbares Fahrzeugbild (z.B. Fiat 500e) als zentrales Sichtelem
 Alle Widgets unterstützen einen **Hell- und Dunkelmodus**, der über die Widget-Einstellung `Dunkelmodus` umgeschaltet werden kann. Die Widgets skalieren mit ihrer Größe: Breite und Höhe folgen dem Widget unabhängig voneinander, die Schrift behält ihre Proportionen.
 
 ## Changelog
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Wechselrichter: Remote-EMS nutzt einen vorhandenen Datenpunkt.** `inverter.control.remoteEmsDispatchEnable` wurde aus dem Modbus-Protokoll (V2.8) und aus dem Adapter entfernt; Vorgabe ist jetzt `plant.control.remoteEmsEnable`, der die Betriebsart der gesamten Anlage umschaltet. In bestehenden Widgets ist der Schalter ausgeblendet, bis dieser Datenpunkt in den Widget-Einstellungen gewählt ist
+* (ssbingo) SigenMicro-Übersicht: Die Wahl eines Geräts entfernt den alten Datenpunkt (z. B. `sigenmicro.11.outputPower`) jetzt wirklich aus dem Widget. Reste früherer Versionen werden entfernt, sobald das Widget im Editor ausgewählt und die Gruppe „Einstellungen“ geöffnet wird
+* (ssbingo) Wechselrichter: Der Stop-Knopf eines laufenden Wechselrichters sendet immer Stop; vorher konnte er Start senden
+* (ssbingo) Abhängigkeiten aktualisiert
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **Energiehaus zeigt das echte Wetter:** mit einem Wetter-Datenpunkt (WMO-Code von open-meteo-weather, OpenWeatherMap-Symbol oder -ID, DasWetter-Symbol, AccuWeather-Symbol oder ein englischer Text), optional Bewölkung und Niederschlag, zeigt der Himmel Sonne, Wolken, Regen, Schnee, Nebel oder Gewitter statt immer die Sonne; das Symbol neben der Temperatur folgt dem Wetter
 

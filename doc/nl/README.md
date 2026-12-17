@@ -123,7 +123,7 @@ Uitgebreide bewaking en bediening van de omvormer met tabnavigatie. Toont bedrij
 
 ![Omvormer](../../img/widget-inverter.png)
 
-**OID's:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OID's:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 Weergave van maximaal 3 PV-strings met live vermogenswaarden en geanimeerde stroomspijlen naar de hybride omvormer. Pijlkleuren veranderen dynamisch afhankelijk van het vermogen (oranje <1 kW, geel <2 kW, groen >2 kW).
@@ -207,6 +207,12 @@ Toont een configureerbaar voertuigafbeelding (bijv. Fiat 500e) als centraal visu
 Alle widgets ondersteunen een **lichte en donkere modus**, die kan worden omgeschakeld via de widget-instelling `Donkere modus`. De widgets schalen mee met hun grootte: breedte en hoogte volgen de widget onafhankelijk van elkaar, terwijl de tekst zijn verhoudingen behoudt.
 
 ## Changelog
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Omvormer: Remote EMS gebruikt een bestaand datapunt.** `inverter.control.remoteEmsDispatchEnable` is uit het Modbus-protocol (V2.8) en uit de adapter verwijderd; standaard is nu `plant.control.remoteEmsEnable`, dat de bedrijfsmodus van de hele installatie omschakelt. In bestaande widgets is de schakelaar verborgen totdat dit datapunt in de widgetinstellingen is gekozen
+* (ssbingo) SigenMicro-overzicht: het kiezen van een apparaat verwijdert het oude datapunt (bijv. `sigenmicro.11.outputPower`) nu echt uit de widget. Resten van eerdere versies worden verwijderd zodra de widget in de editor is geselecteerd en de groep met instellingen wordt geopend
+* (ssbingo) Omvormer: de stopknop van een draaiende omvormer stuurt altijd Stop; voorheen kon hij Start sturen
+* (ssbingo) Afhankelijkheden bijgewerkt
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **Energiehuis toont het echte weer:** met een weerdatapunt (WMO-code van open-meteo-weather, OpenWeatherMap-pictogram of -id, DasWetter-symbool, AccuWeather-pictogram of een Engelse tekst), optioneel bewolking en neerslag, toont de lucht zon, wolken, regen, sneeuw, mist of onweer in plaats van altijd de zon; het symbool naast de temperatuur volgt het weer
 

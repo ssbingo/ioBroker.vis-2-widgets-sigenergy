@@ -29,6 +29,12 @@ interface InverterState extends SigState {
  * control.startStop: 0 = stop, 1 = start  (inverted compared with the charger widgets!)
  */
 const P = 'sigenergy.0.inverter.';
+/**
+ * Register 41500 was removed from the Modbus protocol in V2.8 and from the adapter; widgets created
+ * before 2.2.1 still store it. Its successor plant.control.remoteEmsEnable switches the work mode of
+ * the whole plant, so it is not taken over silently: the switch stays hidden until it is chosen.
+ */
+const REMOVED_EMS = /\.inverter\.control\.remoteEmsDispatchEnable$/;
 const FIELDS = {
     power: [
         ['oid_activePower', 'activePower'],
@@ -66,7 +72,6 @@ const FIELDS = {
     ],
     control: [
         ['oid_startStop', 'control.startStop'],
-        ['oid_emsEnable', 'control.remoteEmsDispatchEnable'],
         ['oid_pwrPct', 'control.activePowerPercent'],
     ],
 };
@@ -87,7 +92,11 @@ export default class Inverter extends SigWidget<InverterRxData, InverterState> {
         const group = (name: keyof typeof FIELDS): RxWidgetInfo['visAttrs'][number] => ({
             name,
             label: `group_inv_${name}`,
-            fields: FIELDS[name].map(([attr, state]) => oidField(attr, P + state)),
+            fields: FIELDS[name]
+                .map(([attr, state]) => oidField(attr, P + state))
+                .concat(
+                    name === 'control' ? [oidField('oid_emsEnable', 'sigenergy.0.plant.control.remoteEmsEnable')] : [],
+                ),
         });
         return {
             id: 'tplVis-2-widgets-sigenergyInverter',
@@ -286,21 +295,25 @@ export default class Inverter extends SigWidget<InverterRxData, InverterState> {
                 <div className="sig-inv-info-val">{String(this.v(attr) ?? '') || '–'}</div>
             </div>
         );
+        const emsId = this.oid('oid_emsEnable');
+        const showEms = !!emsId && !REMOVED_EMS.test(emsId);
         const emsOn = toNum(this.v('oid_emsEnable')) === 1;
         return (
             <>
                 {row(this.t('model'), 'oid_model')}
                 {row(this.t('serial_number'), 'oid_serial')}
                 {row('Firmware', 'oid_fw')}
-                <div className="sig-inv-ctrl-row">
-                    <span className="sig-inv-ctrl-lbl">Remote EMS</span>
-                    <button
-                        className={`sig-inv-toggle ${emsOn ? 'on' : 'off'}`}
-                        onClick={() => this.write('oid_emsEnable', emsOn ? 0 : 1)}
-                    >
-                        {emsOn ? this.t('active') : this.t('inactive')}
-                    </button>
-                </div>
+                {showEms ? (
+                    <div className="sig-inv-ctrl-row">
+                        <span className="sig-inv-ctrl-lbl">Remote EMS</span>
+                        <button
+                            className={`sig-inv-toggle ${emsOn ? 'on' : 'off'}`}
+                            onClick={() => this.write('oid_emsEnable', emsOn ? 0 : 1)}
+                        >
+                            {emsOn ? this.t('active') : this.t('inactive')}
+                        </button>
+                    </div>
+                ) : null}
             </>
         );
     }
@@ -340,7 +353,7 @@ export default class Inverter extends SigWidget<InverterRxData, InverterState> {
                             <span className={`sig-inv-badge ${badge.cls}`}>{badge.label}</span>
                             <button
                                 className={`sig-inv-startstop ${running ? 'running' : 'stopped'}`}
-                                onClick={() => this.write('oid_startStop', ss === 1 ? 0 : 1)}
+                                onClick={() => this.write('oid_startStop', running ? 0 : 1)}
                             >
                                 {running ? 'Stop' : 'Start'}
                             </button>

@@ -124,7 +124,7 @@ Comprehensive monitoring and control of the inverter with tab navigation. Displa
 
 ![Inverter](../../img/widget-inverter.png)
 
-**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 Display of up to 3 PV strings with live power values and animated flow arrows leading to the hybrid inverter. Arrow colours change dynamically based on power level (orange <1 kW, yellow <2 kW, green >2 kW).
@@ -217,6 +217,12 @@ online, activePower, reactivePower, pvPower, pv1…pv4.voltage / current / power
 Усі віджети підтримують **світлий і темний режим**, що перемикається через налаштування `Dark mode`. Віджети масштабуються разом зі своїм розміром: ширина й висота змінюються разом із віджетом незалежно одна від одної, а текст зберігає свої пропорції.
 
 ## Журнал змін
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Інвертор: Remote EMS використовує наявну точку даних.** `inverter.control.remoteEmsDispatchEnable` вилучено з протоколу Modbus (V2.8) та з адаптера; за замовчуванням тепер `plant.control.remoteEmsEnable`, яка перемикає режим роботи всієї станції. У наявних віджетах перемикач приховано, доки цю точку даних не вибрано в налаштуваннях віджета
+* (ssbingo) Огляд SigenMicro: вибір пристрою тепер справді видаляє стару точку даних (наприклад, `sigenmicro.11.outputPower`) з віджета. Залишки попередніх версій видаляються, коли віджет вибрано в редакторі й відкрито групу налаштувань
+* (ssbingo) Інвертор: кнопка «Стоп» працюючого інвертора завжди надсилає зупинку; раніше вона могла надіслати запуск
+* (ssbingo) Залежності оновлено
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **Енергобудинок показує справжню погоду:** з погодною точкою даних (код WMO з open-meteo-weather, значок або ID OpenWeatherMap, символ DasWetter, значок AccuWeather або англійський текст), за бажанням хмарність і опади, небо показує сонце, хмари, дощ, сніг, туман або грозу замість постійного сонця; значок біля температури відповідає погоді
 
