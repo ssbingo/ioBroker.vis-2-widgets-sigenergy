@@ -31,7 +31,7 @@
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.4",
     "@iobroker/types-vis-2": "^2.20.16",
-    "@tsconfig/node22": "^22.0.7"
+    "@tsconfig/node22": "^22.0.8"
   },
   "main": "widgets/vis-2-widgets-sigenergy/customWidgets.js",
   "files": [
